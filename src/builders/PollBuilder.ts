@@ -22,8 +22,8 @@ export class PollBuilder {
     return this;
   }
 
-  setAllowMultiselect(allow: boolean): this {
-    this.poll.allow_multiselect = allow;
+  setAllowMultiselect(isAllowed: boolean): this {
+    this.poll.allow_multiselect = isAllowed;
     return this;
   }
 

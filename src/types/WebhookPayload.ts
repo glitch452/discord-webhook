@@ -13,7 +13,9 @@ export interface WebhookPayload {
   allowed_mentions?: AllowedMentions;
   components?: MessageComponent[];
   attachments?: Attachment[];
-  /** message flags combined as a bitfield */
+  /**
+   * message flags combined as a bitfield
+   */
   flags?: number;
   thread_name?: string;
   applied_tags?: string[];

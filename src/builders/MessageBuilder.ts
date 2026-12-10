@@ -59,8 +59,13 @@ export class MessageBuilder {
     return this;
   }
 
-  setAllowedMentions(parse?: AllowedMentionType[], roles?: string[], users?: string[], repliedUser?: boolean): this {
-    this.payload.allowed_mentions = { parse, roles, users, replied_user: repliedUser };
+  setAllowedMentions(
+    parse?: AllowedMentionType[],
+    roles?: string[],
+    users?: string[],
+    shouldMentionRepliedUser?: boolean,
+  ): this {
+    this.payload.allowed_mentions = { parse, roles, users, replied_user: shouldMentionRepliedUser };
     return this;
   }
 

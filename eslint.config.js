@@ -22,6 +22,14 @@ export default buildConfig(
   vitest,
   mdx,
   {
+    // Conflicts with `jsdoc/require-asterisk-prefix` from the `jsDoc` mixin; keep conventional JSDoc asterisks
+    name: 'root/jsdoc-asterisks',
+    files: [files.jsTs],
+    rules: {
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+    },
+  },
+  {
     name: 'root/scripts',
     files: [`scripts/${files.jsTsNoX}`],
     rules: {

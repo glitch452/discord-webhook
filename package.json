@@ -13,7 +13,7 @@
     "lint:inspect": "npx @eslint/config-inspector",
     "lint:nc": "eslint . --max-warnings 0 --report-unused-disable-directives --fix",
     "lint": "eslint . --max-warnings 0 --cache --report-unused-disable-directives --fix",
-    "postbuild": "node scripts/copy-dist-files.mjs . dist && node scripts/prepare-package-json.mjs src dist",
+    "postbuild": "node scripts/copy-distribution-files.mjs . dist && node scripts/prepare-package-json.mjs src dist",
     "pre-commit": "lint-staged",
     "prebuild": "npm run clean",
     "prepare": "husky",
@@ -42,6 +42,11 @@
     "http-status-codes": "2.3.0",
     "zod": "4.6.7"
   },
+  "overrides": {
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@commander-js/extra-typings": "15.1.0",
@@ -53,7 +58,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "commander": "15.1.0",
     "eslint": "10.16.0",
-    "eslint-config-spartan": "7.9.1",
+    "eslint-config-spartan": "8.0.0",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
     "msw": "3.0.8",
