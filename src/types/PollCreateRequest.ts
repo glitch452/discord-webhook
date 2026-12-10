@@ -6,7 +6,9 @@ import { PollLayoutType } from './enums.js';
 export interface PollCreateRequest {
   question: PollMedia;
   answers: PollAnswer[];
-  /** Value in Hours */
+  /**
+   * Value in Hours
+   */
   duration?: string;
   allow_multiselect?: boolean;
   layout_type?: (typeof PollLayoutType)[keyof typeof PollLayoutType];

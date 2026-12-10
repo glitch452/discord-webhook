@@ -14,10 +14,10 @@ export async function sendWebhook(hookUrl: string, payload: WebhookPayload): Pro
       form.append('payload_json', jsonPayload);
     }
 
-    for (const [i, filePath] of files.entries()) {
+    for (const [index, filePath] of files.entries()) {
       // eslint-disable-next-line security/detect-non-literal-fs-filename -- Use at your own risk!
       const file = await blob(fs.createReadStream(filePath));
-      form.append(`file${i}`, file, basename(filePath));
+      form.append(`file${index}`, file, basename(filePath));
     }
     return fetch(hookUrl, { method: 'POST', body: form });
   }

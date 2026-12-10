@@ -6,6 +6,15 @@ import { webhookResponseBodySchema } from './schemas.js';
 import { WebhookPayload } from './types/WebhookPayload.js';
 import { sendWebhook } from './utils/index.js';
 
+/**
+ * Status codes handled by {@link Webhook.send}, widened to `number` so they can be compared with `Response.status`
+ */
+const handledStatus: Readonly<Record<'ok' | 'noContent' | 'tooManyRequests', number>> = {
+  ok: StatusCodes.OK,
+  noContent: StatusCodes.NO_CONTENT,
+  tooManyRequests: StatusCodes.TOO_MANY_REQUESTS,
+};
+
 export interface WebhookOptions {
   url: string;
   // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -56,10 +65,10 @@ export class Webhook {
     }
 
     try {
-      const res = await this.options.sendWebhook(this.options.url, payload);
+      const webhookResponse = await this.options.sendWebhook(this.options.url, payload);
 
-      if (res.status === Number(StatusCodes.TOO_MANY_REQUESTS) && this.options.retryOnLimit) {
-        const body = webhookResponseBodySchema.parse(await res.json());
+      if (webhookResponse.status === handledStatus.tooManyRequests && this.options.retryOnLimit) {
+        const body = webhookResponseBodySchema.parse(await webhookResponse.json());
         const waitUntil = body.retry_after;
 
         return new Promise((resolve, reject) => {
@@ -74,16 +83,16 @@ export class Webhook {
         });
       }
 
-      if (res.status === Number(StatusCodes.OK)) {
-        return z.record(z.string(), z.unknown()).parse(await res.json());
+      if (webhookResponse.status === handledStatus.ok) {
+        return z.record(z.string(), z.unknown()).parse(await webhookResponse.json());
       }
 
-      if (res.status === Number(StatusCodes.NO_CONTENT)) {
+      if (webhookResponse.status === handledStatus.noContent) {
         return;
       }
 
-      let message = `Error sending webhook: ${res.status} status code.`;
-      const responseText = await res.text();
+      let message = `Error sending webhook: ${webhookResponse.status} status code.`;
+      const responseText = await webhookResponse.text();
       if (responseText) {
         message += ` Response: ${responseText}`;
       }
@@ -91,9 +100,8 @@ export class Webhook {
     } catch (error: unknown) {
       if (this.options.throwErrors) {
         throw error instanceof Error ? error : new Error(String(error));
-      } else {
-        console.error(error instanceof Error ? error.message : String(error));
       }
+      console.error(error instanceof Error ? error.message : String(error));
     }
   }
 

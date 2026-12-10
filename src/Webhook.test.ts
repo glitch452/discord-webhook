@@ -124,10 +124,9 @@ describe(Webhook.name, () => {
       server.use(
         http.post('*', () => {
           attempts++;
-          if (attempts === 1) {
-            return Response.json({ retry_after: retryTime }, { status: 429 });
-          }
-          return new Response(undefined, { status: 204 });
+          return attempts === 1
+            ? Response.json({ retry_after: retryTime }, { status: 429 })
+            : new Response(undefined, { status: 204 });
         }),
       );
 
@@ -145,10 +144,9 @@ describe(Webhook.name, () => {
       server.use(
         http.post('*', () => {
           attempts++;
-          if (attempts === 1 || attempts === 2) {
-            return Response.json({ retry_after: retryTime }, { status: 429 });
-          }
-          return new Response(undefined, { status: 500 });
+          return attempts === 1 || attempts === 2
+            ? Response.json({ retry_after: retryTime }, { status: 429 })
+            : new Response(undefined, { status: 500 });
         }),
       );
 
@@ -170,10 +168,9 @@ describe(Webhook.name, () => {
       server.use(
         http.post('*', () => {
           attempts++;
-          if (attempts === 1) {
-            return Response.json({ retry_after: retryTime }, { status: 429 });
-          }
-          return new Response(undefined, { status: 204 });
+          return attempts === 1
+            ? Response.json({ retry_after: retryTime }, { status: 429 })
+            : new Response(undefined, { status: 204 });
         }),
       );
 
